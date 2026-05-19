@@ -1,0 +1,14 @@
+.confirm-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+mat-dialog-content p {
+    font-size: 15px;
+    color: #fff;
+    margin: 0;
+}
+mat-dialog-actions {
+    padding: 8px 16px 16px !important;
+    gap: 12px;
+}

@@ -1,0 +1,71 @@
+<h2 mat-dialog-title class="dialog-title">
+  Yeni İmtahan
+</h2>
+
+<mat-dialog-content class="dialog-content">
+  <form [formGroup]="quizForm" class="ders-form">
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Dərsin kodu</mat-label>
+      <mat-select formControlName="lessonCode">
+        <mat-option *ngFor="let c of lessonCodes" [value]="c">
+          {{ c }}
+        </mat-option>
+      </mat-select>
+      <mat-error *ngIf="quizForm.get('lessonCode')?.hasError('required')">
+        Dərsin kodu mütləqdir
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Şagirdin nömrəsi</mat-label>
+      <mat-select formControlName="studentNumber">
+        <mat-option *ngFor="let n of studentNumbers" [value]="n">
+          {{ n }}
+        </mat-option>
+      </mat-select>
+      <mat-error *ngIf="quizForm.get('studentNumber')?.hasError('required')">
+        Şagirdin nömrəsi mütləqdir
+      </mat-error>
+    </mat-form-field>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline" class="half-width">
+        <mat-label>İmtahan tarixi</mat-label>
+        <input matInput formControlName="date" [matDatepicker]="picker" placeholder="məs. 01/01/2024"
+          max="{{ today | date:'yyyy-MM-dd' }}" />
+        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+        <mat-error *ngIf="quizForm.get('date')?.hasError('required')">
+          Tarix mütləqdir
+        </mat-error>
+        <mat-error *ngIf="quizForm.get('date')?.hasError('maxDate')">
+          Tarix bu gündən böyük ola bilməz
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="half-width">
+        <mat-label>Qiyməti</mat-label>
+        <input matInput type="number" formControlName="result" placeholder="məs. 5" min="0" max="5" />
+        <mat-error *ngIf="quizForm.get('result')?.hasError('required')">
+          Qiymət mütləqdir
+        </mat-error>
+        <mat-error *ngIf="quizForm.get('result')?.hasError('max')">
+          Qiymət 5-dən böyük ola bilməz
+        </mat-error>
+        <mat-error *ngIf="quizForm.get('result')?.hasError('min')">
+          Qiymət 0-dan aşağı ola bilməz
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions class="dialog-actions">
+  <button mat-stroked-button mat-dialog-close>Ləğv et</button>
+  <button mat-flat-button color="primary" [disabled]="quizForm.invalid" (click)="onSubmit()">
+    <mat-icon>add</mat-icon>
+    Əlavə et
+  </button>
+</mat-dialog-actions>

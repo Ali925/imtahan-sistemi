@@ -1,0 +1,84 @@
+<h2 mat-dialog-title class="dialog-title">
+  Yeni Şagird
+</h2>
+
+<mat-dialog-content class="dialog-content">
+  <form [formGroup]="studentForm" class="ders-form">
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Şagirdin nömrəsi</mat-label>
+      <input
+        matInput
+        formControlName="number"
+        placeholder="məs. 1004"
+        maxlength="5"
+      />
+      <mat-error *ngIf="studentForm.get('number')?.hasError('required')">
+        Şagirdin nömrəsi mütləqdir
+      </mat-error>
+      <mat-error *ngIf="studentForm.get('number')?.hasError('maxlength')">
+        Şagirdin nömrəsi 5 simvoldan uzun ola bilməz
+      </mat-error>
+    </mat-form-field>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline" class="half-width">
+        <mat-label>Adı</mat-label>
+        <input
+          matInput
+          formControlName="name"
+          placeholder="məs. Aynur"
+          maxlength="20"
+        />
+        <mat-error *ngIf="studentForm.get('name')?.hasError('required')">
+          Ad mütləqdir
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="half-width">
+        <mat-label>Soyadı</mat-label>
+        <input
+          matInput
+          formControlName="surname"
+          placeholder="məs. Məmmədova"
+          maxlength="20"
+        />
+        <mat-error *ngIf="studentForm.get('surname')?.hasError('required')">
+          Soyad mütləqdir
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Sinif</mat-label>
+      <input
+        matInput
+        type="number"
+        formControlName="class"
+        placeholder="məs. 10"
+        min="1"
+        max="11"
+      />
+      <mat-error *ngIf="studentForm.get('class')?.hasError('required')">
+        Sinif mütləqdir
+      </mat-error>
+      <mat-error *ngIf="studentForm.get('class')?.hasError('min') || studentForm.get('class')?.hasError('max')">
+        Sinif 1-11 arasında olmalıdır
+      </mat-error>
+    </mat-form-field>
+
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions class="dialog-actions">
+  <button mat-stroked-button mat-dialog-close>Ləğv et</button>
+  <button
+    mat-flat-button
+    color="primary"
+    [disabled]="studentForm.invalid"
+    (click)="onSubmit()"
+  >
+    <mat-icon>add</mat-icon>
+    Əlavə et
+  </button>
+</mat-dialog-actions>

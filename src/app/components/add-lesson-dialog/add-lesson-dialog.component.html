@@ -1,0 +1,103 @@
+<h2 mat-dialog-title class="dialog-title">
+  Yeni Dərs
+</h2>
+
+<mat-dialog-content class="dialog-content">
+  <form [formGroup]="lessonForm" class="ders-form">
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Dərsin kodu</mat-label>
+      <input
+        matInput
+        formControlName="code"
+        placeholder="məs. MAT"
+        maxlength="3"
+        style="text-transform: uppercase"
+      />
+      <mat-hint align="end">{{ lessonForm.get('code')?.value?.length || 0 }}/3</mat-hint>
+      <mat-error *ngIf="lessonForm.get('code')?.hasError('required')">
+        Dərsin kodu mütləqdir
+      </mat-error>
+      <mat-error *ngIf="lessonForm.get('code')?.hasError('minlength')">
+        Dərsin kodu 3 simvol olmalıdır
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Dərsin adı</mat-label>
+      <input
+        matInput
+        formControlName="name"
+        placeholder="məs. Riyaziyyat"
+        maxlength="30"
+      />
+      <mat-hint align="end">{{ lessonForm.get('name')?.value?.length || 0 }}/30</mat-hint>
+      <mat-error *ngIf="lessonForm.get('name')?.hasError('required')">
+        Dərsin adı mütləqdir
+      </mat-error>
+      <mat-error *ngIf="lessonForm.get('name')?.hasError('maxlength')">
+        Dərsin adı maksimum 30 simvol ola bilər
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Sinif</mat-label>
+      <input
+        matInput
+        type="number"
+        formControlName="class"
+        placeholder="məs. 10"
+        min="1"
+        max="11"
+      />
+      <mat-error *ngIf="lessonForm.get('class')?.hasError('required')">
+        Sinif mütləqdir
+      </mat-error>
+      <mat-error *ngIf="lessonForm.get('class')?.hasError('min') || lessonForm.get('class')?.hasError('max')">
+        Sinif 1-11 arasında olmalıdır
+      </mat-error>
+    </mat-form-field>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline" class="half-width">
+        <mat-label>Müəllimin adı</mat-label>
+        <input
+          matInput
+          formControlName="teacherName"
+          placeholder="məs. Aynur"
+          maxlength="20"
+        />
+        <mat-error *ngIf="lessonForm.get('teacherName')?.hasError('required')">
+          Ad mütləqdir
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="half-width">
+        <mat-label>Müəllimin soyadı</mat-label>
+        <input
+          matInput
+          formControlName="teacherSurname"
+          placeholder="məs. Məmmədova"
+          maxlength="20"
+        />
+        <mat-error *ngIf="lessonForm.get('teacherSurname')?.hasError('required')">
+          Soyad mütləqdir
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions class="dialog-actions">
+  <button mat-stroked-button mat-dialog-close>Ləğv et</button>
+  <button
+    mat-flat-button
+    color="primary"
+    [disabled]="lessonForm.invalid"
+    (click)="onSubmit()"
+  >
+    <mat-icon>add</mat-icon>
+    Əlavə et
+  </button>
+</mat-dialog-actions>
