@@ -73,9 +73,9 @@ export class StudentComponent implements OnInit, AfterViewInit, OnDestroy {
       )
     ])
       .pipe(takeUntil(this.destroy$))
-      .subscribe(([dersler, searchTerm]) => {
-        this.totalCount = dersler.length;
-        this.dataSource.data = dersler;
+      .subscribe(([students, searchTerm]) => {
+        this.totalCount = students.length;
+        this.dataSource.data = students;
         this.dataSource.filter = (searchTerm ?? '').trim().toLowerCase();
 
         if (this.paginator) {

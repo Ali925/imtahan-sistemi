@@ -75,9 +75,9 @@ export class LessonComponent implements OnInit, AfterViewInit, OnDestroy {
       )
     ])
       .pipe(takeUntil(this.destroy$))
-      .subscribe(([dersler, searchTerm]) => {
-        this.totalCount = dersler.length;
-        this.dataSource.data = dersler;
+      .subscribe(([lessons, searchTerm]) => {
+        this.totalCount = lessons.length;
+        this.dataSource.data = lessons;
         this.dataSource.filter = (searchTerm ?? '').trim().toLowerCase();
 
         if (this.paginator) {

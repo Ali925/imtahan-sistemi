@@ -73,9 +73,9 @@ export class QuizComponent implements OnInit, AfterViewInit, OnDestroy {
       )
     ])
       .pipe(takeUntil(this.destroy$))
-      .subscribe(([dersler, searchTerm]) => {
-        this.totalCount = dersler.length;
-        this.dataSource.data = dersler;
+      .subscribe(([quizzes, searchTerm]) => {
+        this.totalCount = quizzes.length;
+        this.dataSource.data = quizzes;
         this.dataSource.filter = (searchTerm ?? '').trim().toLowerCase();
 
         if (this.paginator) {
