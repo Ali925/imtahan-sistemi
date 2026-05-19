@@ -13,7 +13,6 @@ import { MatCardModule } from '@angular/material/card';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { Subject, combineLatest } from 'rxjs';
 import { takeUntil, debounceTime, distinctUntilChanged, startWith } from 'rxjs/operators';
 
@@ -40,8 +39,7 @@ import { ToastService } from '../../services/toast.service';
     MatCardModule,
     MatChipsModule,
     MatDialogModule,
-    MatTooltipModule,
-    MatSnackBarModule
+    MatTooltipModule
   ],
   templateUrl: './lesson.component.html',
   styleUrl: './lesson.component.scss'
